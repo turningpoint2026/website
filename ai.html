@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Systems | Yilang Feng</title>
+<meta name="description" content="Skills and hooks from Yilang Feng's agent harness for his AI coding agents, what each skill is built for and what each hook is built to prevent, with links to each in the public repository.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text facts for AI agents">
+<script src="theme.js"></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+<aside class="side">
+  <a class="name" href="index.html">Yilang Feng</a>
+  <div class="media">
+    <figure class="portrait">
+      <img src="img/gies/yilang-feng_gies.jpg" width="680" height="800" alt="Portrait of Yilang Feng">
+    </figure>
+    <ul class="contact">
+      <li><a href="mailto:ylfeng@illinois.edu">ylfeng@illinois.edu</a></li>
+      <li><a href="https://github.com/turningpoint2026/agent-harness">GitHub</a></li>
+      <li><a href="https://giesbusiness.illinois.edu/profile/yilang-feng">Faculty page</a></li>
+    </ul>
+  </div>
+</aside>
+
+<main id="main" class="e2body">
+  <nav class="tabs" aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research and Teaching</a></li>
+      <li><a href="ai.html" aria-current="page">AI Systems</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="skills" aria-labelledby="h-skills">
+    <h2 class="rule" id="h-skills">Skills</h2>
+    <ul class="uses three">
+      <li id="loop-improve">
+        <h3>Loop improve</h3>
+        <p class="lead">I built it for problems complex enough to repay several debate rounds and open-ended enough that agents' answers differ widely, not for everything.</p>
+        <p>Open-ended problems have no single correct answer, and an agent's output varies from run to run. One answer can still be better than another, so I trust no single model. Several agents work on the problem independently, then challenge each other's findings in debate rounds, with cheaper models gathering and checking and a stronger model judging. Besides writing, I use it for exploratory data analysis and for choices of taste between two sensible answers.</p>
+        <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/skills/loop-improve">skills/loop-improve on GitHub</a></p>
+      </li>
+      <li id="orchestrate-workers">
+        <h3>Orchestrate workers</h3>
+        <p class="lead">I built it for large jobs with connected stages, such as data gathering, cleaning and analysis, where each stage needs its own context and I review its output before the next begins.</p>
+        <p>A coordinating session plans the job and audits the results, and each worker runs in its own Claude Code or Codex window. Subagents started inside one session hand back a summary, but here I can follow the whole job through the coordinator and open any worker's full transcript when the stakes are high. Each worker reads one self-contained instruction file and writes one output file, so every step is saved on disk and can be traced and rerun.</p>
+        <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/skills/orchestrate-workers">skills/orchestrate-workers on GitHub</a></p>
+      </li>
+      <li id="verify-claims">
+        <h3>Verify claims</h3>
+        <p class="lead">I built it for descriptive reports that draw on many sources, such as literature reviews and working documents for coauthors, where one agent cannot keep every article and book in view and each claim must be checked against its source.</p>
+        <p>One agent put a person on a report's byline who was not an author; another wrote that a count was "verified from the CSV" when it came from a README and was 166 too high. Whether a claim names a source is a yes-or-no test that a hook runs deterministically. Reliability also depends on whether the source says it. Here read-only subagents try to refute each claim and quote the line that decides it; repairs are proposed, never applied.</p>
+        <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/skills/verify-claims">skills/verify-claims on GitHub</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="part" id="hooks" aria-labelledby="h-hooks">
+    <h2 class="rule" id="h-hooks">Hooks</h2>
+    <ul class="uses three">
+      <li id="hooks-running">
+        <h3>Keep the checks running and the costs capped</h3>
+        <p class="lead">I built it to prevent an agent from spending tokens without limit. One helper agent kept re-reading images in a loop until it had used 51.6 million tokens, weighted by price, while helpers doing the same job used about 2 to 4 million.</p>
+        <span class="nm"><code>usage_hard_stop.py</code> <code>deploy.py</code> <code>hook_dispatch.py</code> <code>proc_quiet.py</code> <code>transcript_io.py</code> <code>patch_parse.py</code></span>
+        <p>A budget hook stops a session that goes over its token budget, and a single helper agent that goes over its own cap. The deployer refuses to install the hooks unless the tests pass or if it would silently drop a live hook, and the dispatcher runs every check once per event for both Claude Code and Codex.</p>
+        <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/hooks">hooks on GitHub</a></p>
+      </li>
+      <li id="hooks-claims">
+        <h3>Tie every claim to a source, and read all the sources first</h3>
+        <p class="lead">I built it to prevent an agent from reporting what it has not checked. A results report was once written from about 6 of about 20 findings documents and silently left out a whole branch of the analysis.</p>
+        <span class="nm"><code>claims_ledger_gate.py</code> <code>synthesis_coverage_guard.py</code> <code>read_ledger.py</code> <code>coverage_bypass_listener.py</code></span>
+        <p>One hook stops a line in a deliverable that states a number, an attribution or a status with no source named and no uncertainty label. Another blocks a summary document until every file on the project's source list has been read in full.</p>
+        <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/hooks">hooks on GitHub</a></p>
+      </li>
+      <li id="hooks-mode">
+        <h3>Do what I asked, and report only what was done</h3>
+        <p class="lead">I built it to prevent an agent from building when I asked to discuss, or from reporting work it never did. One reply said &quot;Dispatching three verification windows&quot; while I could see only one agent working.</p>
+        <span class="nm"><code>session_mode.py</code> <code>discuss_mode_gate.py</code> <code>correction_families.py</code> <code>turn_end_gate.py</code> <code>reply_frame_gate.py</code></span>
+        <p>Whether a session should discuss first or keep going is set only by my own words, and while I have asked to discuss, writes and new worker agents are blocked. At the end of a turn, one hook sends back a reply that announces a message or a launch no tool call made, and another sends back a reply that hands me an action without the one line format kept for that.</p>
+        <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/hooks">hooks on GitHub</a></p>
+      </li>
+    </ul>
+  </section>
+
+</main>
+</div>
+
+<footer>
+  <span>Last updated 2026-11-26</span>
+  <span><a href="llms.txt">llms.txt</a> and <a href="facts.json">facts.json</a> for AI agents</span>
+  <button id="theme" type="button" aria-label="Change color theme">Theme: Auto</button>
+</footer>
+</body>
+</html>
