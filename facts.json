@@ -164,7 +164,11 @@
             "authors": "Takeda and Feng",
             "title": "Navigating the Business Risks of Changing Pro-America Sentiment",
             "venue": "Harvard Business Review: Research, July 2, 2026",
-            "url": "https://hbr.org/2026/07/research-navigating-the-business-risks-of-changing-pro-america-sentiment"
+            "url": "https://hbr.org/2026/07/research-navigating-the-business-risks-of-changing-pro-america-sentiment",
+            "japanese_version": {
+              "venue": "DIAMOND Harvard Business Review, September 15, 2026",
+              "url": "https://dhbr.diamond.jp/articles/-/14441"
+            }
           },
           {
             "status": "Under review",
@@ -219,7 +223,11 @@
             "authors": "Feng, Kerner and Sumner",
             "title": "Quitting Globalization: Trade-Related Job Losses, Nationalism, and Resistance to Foreign FDI in the United States",
             "venue": "Political Science Research and Methods 9(2): 292-311",
-            "url": "https://doi.org/10.1017/psrm.2019.30"
+            "url": "https://doi.org/10.1017/psrm.2019.30",
+            "press": {
+              "outlet": "Associated Press, August 5, 2024",
+              "url": "https://apnews.com/article/us-china-business-economy-competition-93b62d84ad7c92ad4d2efc957fb45804"
+            }
           }
         ]
       }
