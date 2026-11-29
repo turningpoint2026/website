@@ -49,10 +49,9 @@
       }
     ],
     "page_intro": {
-      "text": "Some of the AI systems (not listed below) I built for quantitative social sciences research are for sale on Agensi: Fact-Check a Report Against Its Sources and Academic Paper Referee Report Writer.",
+      "text": "Some of the AI systems (not listed below) I built for quantitative social sciences research are for sale on Agensi.",
       "links": [
-        "https://www.agensi.io/skills/fact-check-a-report-against-its-sources",
-        "https://www.agensi.io/skills/academic-paper-referee-report-writer"
+        "https://www.agensi.io/users/quantsocialsciences"
       ]
     },
     "page_sections": [
