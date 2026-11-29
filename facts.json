@@ -7,7 +7,7 @@
     "home_paragraphs": [
       "I am an Assistant Professor at the Gies College of Business at the University of Illinois. Previously, I was an An Wang Postdoctoral Fellow at Harvard University. I hold a PhD in Political Science and an MA in Statistics from the University of Michigan.",
       "Illinois students have repeatedly placed me on the List of Teachers Ranked as Excellent, and my research has won several awards at leading academic conferences. My latest book, Patriotism Inc: Nationalist Entrepreneurs of America and the Self-Defeating Loop of Globalization, is forthcoming from Cambridge University Press in 2027. Details are on the Research and Teaching page.",
-      "In my work, I build and rebuild systems that make my AI workflows more reliable (e.g., hooks that impose deterministic checks on stubborn model mistakes), replicable (e.g., skills and logs that turn past work into reusable context), scalable (e.g., independent agents for planning, execution, and verification, with loops that improve results), and economical (e.g., long-running tasks split between proprietary frontier models and open-weight models). The AI Systems page describes what I built and why."
+      "In my work, I build, constantly rebuild, and sometimes sell systems that make my AI workflows more reliable (e.g., hooks that impose deterministic checks on stubborn model mistakes), replicable (e.g., skills and logs that turn past work into reusable context), scalable (e.g., independent agents for planning, execution, and verification, with loops that improve results), and economical (e.g., long-running tasks split between proprietary frontier models and open-weight models). The AI Systems page describes what I built and why."
     ],
     "photo": "img/gies/yilang-feng_gies.jpg",
     "photo_src": "Faculty photo from the Gies College of Business profile (https://giesbusiness.illinois.edu/profile/yilang-feng)."
@@ -48,6 +48,10 @@
         "text": "verify-claims: read-only subagents try to refute each claim against its named source."
       }
     ],
+    "page_intro": {
+      "text": "Some of the AI systems I built for quantitative social sciences research are for sale on Agensi.",
+      "link": "https://www.agensi.io/users/quantsocialsciences"
+    },
     "page_sections": [
       {
         "section": "Skills",
